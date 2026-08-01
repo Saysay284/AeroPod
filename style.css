@@ -1,0 +1,212 @@
+/* ==================== CORE BASE & BACKGROUNDS ==================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(0, 245, 212, 0.08), transparent 28%),
+    linear-gradient(180deg, #070709 0%, #050507 100%);
+}
+
+.noise-layer {
+  pointer-events: none;
+  opacity: 0.07;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mix-blend-mode: screen;
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+@keyframes floatPremium {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(2deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.float-premium {
+  animation: floatPremium 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease both;
+}
+
+/* ==================== GLASSMORPHISM & SHELLS ==================== */
+
+.glass-shell,
+.glass-badge,
+.feature-card,
+.product-card,
+.media-card,
+.notice-card {
+  background: rgba(15, 15, 19, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-shell {
+  background: rgba(10, 10, 14, 0.72);
+}
+
+/* ==================== CARDS & HOVER EFFECTS ==================== */
+
+.feature-card,
+.product-card,
+.notice-card {
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.feature-card:hover,
+.product-card:hover,
+.notice-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 245, 212, 0.35);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.media-card {
+  border-radius: 1.5rem;
+  padding: 1rem;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 24, 0.95),
+    rgba(10, 10, 14, 0.95)
+  );
+}
+
+.media-image {
+  width: 100%;
+  height: 100%;
+  max-height: 330px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.55));
+  transition: transform 0.4s ease;
+}
+
+.feature-card:hover .media-image {
+  transform: scale(1.02);
+}
+
+.product-image {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.03);
+}
+
+/* ==================== BUTTON INTERACTION ==================== */
+
+/* ==================== PRIMARY BUTTON STYLING ==================== */
+
+.btn-primary {
+  background-color: #00f5d4;
+  color: #070709;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.8rem 1.75rem;
+  box-shadow: 0 0 25px rgba(0, 245, 212, 0.35);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #ffffff;
+  color: #070709;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 40px rgba(0, 245, 212, 0.6);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+}
+
+/* ==================== CUSTOM SCROLLBAR ==================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a20;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00f5d4;
+}
+
+/* ==================== RESPONSIVE OVERRIDES ==================== */
+
+@media (max-width: 640px) {
+  .feature-card,
+  .product-card,
+  .notice-card {
+    padding: 1.25rem;
+  }
+
+  .media-card {
+    min-height: 260px;
+  }
+
+  .product-image {
+    height: 180px;
+  }
+
+  /* Reduce float animation distance on smaller screens */
+  @keyframes floatPremium {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(-1deg);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0) rotate(1deg);
+    }
+  }
+}
